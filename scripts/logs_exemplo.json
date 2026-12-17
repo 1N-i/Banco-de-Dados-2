@@ -1,0 +1,71 @@
+[
+    {
+        "_id": "apd4-exemplo-001",
+        "id_usuario": 1,
+        "id_app": 1,
+        "inicio": "2026-09-01T12:00:00Z",
+        "fim": "2026-09-01T12:08:00Z",
+        "duracao_segundos": 480,
+        "origem": "android",
+        "metadados": { "versao_app": "1.0.0", "coleta": "automatico", "rede": "wifi" }
+    },
+    {
+        "_id": "apd4-exemplo-002",
+        "id_usuario": 1,
+        "id_app": 1,
+        "inicio": "2026-09-01T13:00:00Z",
+        "fim": "2026-09-01T13:03:00Z",
+        "duracao_segundos": 180,
+        "origem": "web",
+        "metadados": { "navegador": "Firefox", "abas": 2 }
+    },
+    {
+        "_id": "apd4-exemplo-003",
+        "id_usuario": 9,
+        "id_app": 9,
+        "inicio": "2026-09-09T12:00:00Z",
+        "fim": "2026-09-09T12:15:00Z",
+        "duracao_segundos": 900,
+        "origem": "ios",
+        "metadados": { "versao_sistema": "18.2", "tags": ["sessao-em-foco"] }
+    },
+    {
+        "_id": "apd4-invalido-sem-usuario",
+        "id_app": 1,
+        "inicio": "2026-09-01T15:00:00Z",
+        "fim": "2026-09-01T15:01:00Z",
+        "duracao_segundos": 60,
+        "origem": "web",
+        "metadados": {}
+    },
+    {
+        "_id": "apd4-invalido-tipo-duracao",
+        "id_usuario": 1,
+        "id_app": 1,
+        "inicio": "2026-09-01T15:00:00Z",
+        "fim": "2026-09-01T15:01:00Z",
+        "duracao_segundos": "60",
+        "origem": "web",
+        "metadados": {}
+    },
+    {
+        "_id": "apd4-invalido-data",
+        "id_usuario": 1,
+        "id_app": 1,
+        "inicio": "2026-09-31T15:00:00Z",
+        "fim": "2026-10-01T15:01:00Z",
+        "duracao_segundos": 60,
+        "origem": "web",
+        "metadados": {}
+    },
+    {
+        "_id": "apd4-invalido-intervalo",
+        "id_usuario": 1,
+        "id_app": 1,
+        "inicio": "2026-09-01T15:01:00Z",
+        "fim": "2026-09-01T15:00:00Z",
+        "duracao_segundos": 60,
+        "origem": "web",
+        "metadados": {}
+    }
+]

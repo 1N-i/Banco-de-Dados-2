@@ -25,3 +25,25 @@ Descrevem as restrições técnicas, arquitetura, qualidade e critérios do ambi
 * **RNF6 - Integração NoSQL:** O sistema deve utilizar uma base não relacional (ex: MongoDB) para o armazenamento e ingestão de grandes volumes de logs brutos não estruturados/semiestruturados de tempo de uso enviados pelo aplicativo.
 * **RNF7 - Suporte à Tomada de Decisão (Data Warehouse/ETL):** O sistema deve possuir uma estrutura dimensional de Data Warehouse e processo de ETL para alimentar relatórios e *dashboards* analíticos de acompanhamento de hábitos.
 * **RNF8 - Versionamento e Documentação:** Todo o código SQL, DDL, DML, scripts procedurais e documentação de modelagem devem estar versionados e organizados no repositório GitHub do projeto.
+
+## APD4 — Modelagem e implementação NoSQL (antiga APD6)
+
+A atividade usa a **abordagem 2** do enunciado. A coleção `banco_habitos_nosql.logs_uso_brutos` armazena sessões individuais de uso com início, fim e metadados que variam por plataforma. Os campos `id_usuario` e `id_app` referenciam logicamente `Usuario` e `AppMonitorado` da APD1. A tabela PostgreSQL `RegistroUso` guarda a data e o tempo em minutos. No MongoDB, a sessão mantém os horários completos e a duração em segundos, atendendo ao RF4 e ao RNF6.
+
+### Como executar
+
+Com o **MongoDB Community** em execução e o **MongoDB Shell (`mongosh`)** instalado, abra o terminal na raiz do repositório. Execute na ordem abaixo. Os comandos funcionam também no PowerShell.
+
+```sh
+mongosh "mongodb://127.0.0.1:27017" --norc --quiet --file scripts/apd4_nosql/01_configurar.js
+mongosh "mongodb://127.0.0.1:27017" --norc --quiet --file scripts/apd4_nosql/02_ingerir_json.js
+mongosh "mongodb://127.0.0.1:27017" --norc --quiet --file scripts/apd4_nosql/03_demonstrar_crud.js
+```
+
+Em uma coleção nova, o segundo comando lê sete eventos de exemplo, insere três e rejeita quatro. Execute-o novamente para demonstrar o reenvio. Os três IDs existentes são identificados como duplicados, e os quatro eventos inválidos são novamente rejeitados. O terceiro comando insere uma sessão de demonstração, busca por ID e por usuário/aplicativo/período, corrige a duração de 600 para 720 segundos e exclui a sessão demonstrativa.
+
+A entrada é um array JSON. Para testar outro arquivo, defina a variável de ambiente `APD4_JSON` com o caminho do arquivo antes de rodar o script de ingestão. No PowerShell, por exemplo, use `$env:APD4_JSON = "meus-logs.json"`. Os horários devem estar em UTC, com sufixo `Z` e milissegundos opcionais. O emissor deve manter o mesmo `_id` para reenvios de uma sessão. Cada evento é processado individualmente, e falhas de validação são identificadas na saída.
+
+- [Estrutura, ingestão e CRUD](scripts/apd4_nosql/)
+- [Documentação técnica atualizada, seção 9](docs/Documenta%C3%A7%C3%A3o_Final.docx)
+- [Evidência de execução no MongoDB](evidencias/apd4_nosql/execucao_mongosh.txt)
